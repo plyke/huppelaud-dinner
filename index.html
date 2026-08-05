@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hüppelaud Dinner</title>
+<style>
+
+  @font-face {
+    font-family: "Fraunces";
+    font-style: italic;
+    font-weight: 500;
+    font-display: swap;
+    src: url("fonts/fraunces-italic-500.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Fraunces";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("fonts/fraunces-normal-600.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Karla";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/karla-normal-400.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Karla";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/karla-normal-700.woff2") format("woff2");
+  }
+
+  :root {
+    --dusk: #132327;
+    --dusk-surface: #1c343b;
+    --dusk-line: rgba(233, 234, 225, 0.14);
+    --stone: #e6e7e1;
+    --stone-surface: #f4f5f0;
+    --stone-line: rgba(19, 35, 39, 0.12);
+    --ink: #14262a;
+    --ink-soft: rgba(20, 38, 42, 0.68);
+    --paper: rgba(233, 234, 225, 0.92);
+    --paper-soft: rgba(233, 234, 225, 0.62);
+    --amber: #d6a24c;
+    --amber-deep: #a8781f;
+
+    --bg: var(--dusk);
+    --surface: var(--dusk-surface);
+    --line: var(--dusk-line);
+    --text: var(--paper);
+    --text-soft: var(--paper-soft);
+    --accent: var(--amber);
+    --accent-deep: #f0c274;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: var(--stone);
+      --surface: var(--stone-surface);
+      --line: var(--stone-line);
+      --text: var(--ink);
+      --text-soft: var(--ink-soft);
+      --accent: var(--amber-deep);
+      --accent-deep: #8a611a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: var(--dusk);
+    --surface: var(--dusk-surface);
+    --line: var(--dusk-line);
+    --text: var(--paper);
+    --text-soft: var(--paper-soft);
+    --accent: var(--amber);
+    --accent-deep: #f0c274;
+  }
+  :root[data-theme="light"] {
+    --bg: var(--stone);
+    --surface: var(--stone-surface);
+    --line: var(--stone-line);
+    --text: var(--ink);
+    --text-soft: var(--ink-soft);
+    --accent: var(--amber-deep);
+    --accent-deep: #8a611a;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Karla", ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60% 45% at 18% 8%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+      radial-gradient(50% 40% at 90% 92%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
+  }
+
+  .wrap {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 4.5rem 1.5rem 5rem;
+  }
+
+  header.hero {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    font-family: "Karla", sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.4rem;
+  }
+  .eyebrow::before,
+  .eyebrow::after {
+    content: "";
+    width: 1.6rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.55;
+  }
+
+  h1 {
+    font-family: "Fraunces", ui-serif, Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2.6rem, 7vw, 4rem);
+    line-height: 1.04;
+    margin: 0 0 0.9rem;
+    text-wrap: balance;
+  }
+
+  .lede {
+    font-family: "Fraunces", ui-serif, Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.15rem, 3vw, 1.4rem);
+    color: var(--text-soft);
+    max-width: 34ch;
+    margin: 0 auto;
+    text-wrap: balance;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 2.1rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .card h2 {
+    font-family: "Karla", sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 1.2rem;
+  }
+
+  .dates {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .dates li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-family: "Fraunces", ui-serif, Georgia, serif;
+    font-size: 1.15rem;
+  }
+
+  .dates .day {
+    font-weight: 600;
+  }
+
+  .dates .leader {
+    flex: 1;
+    border-bottom: 1px dotted var(--text-soft);
+    opacity: 0.5;
+    transform: translateY(-0.3em);
+  }
+
+  .dates .tag {
+    font-family: "Karla", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+
+  .note {
+    font-size: 0.92rem;
+    color: var(--text-soft);
+    margin: 1.3rem 0 0;
+  }
+
+  .details dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.6rem 1.2rem;
+    margin: 0;
+  }
+  .details dt {
+    font-family: "Karla", sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+  .details dd {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .cta {
+    text-align: center;
+    margin: 2.6rem 0 1rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    background: var(--accent);
+    color: var(--dusk);
+    font-family: "Karla", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    padding: 0.95rem 2.1rem;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--accent) 70%, transparent);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover {
+    background: var(--accent-deep);
+    transform: translateY(-1px);
+    box-shadow: 0 14px 34px -10px color-mix(in srgb, var(--accent) 80%, transparent);
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .cta .fine {
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+    color: var(--text-soft);
+  }
+
+  footer {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    margin-top: 3rem;
+    letter-spacing: 0.02em;
+  }
+</style>
+</head>
+<body>
+  <div class="backdrop"></div>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">You're invited</p>
+      <h1>Hüppelaud&nbsp;Dinner</h1>
+      <p class="lede">One last dinner before summer packs its bags.</p>
+    </header>
+
+    <section class="card">
+      <h2>Candidate dates</h2>
+      <ul class="dates">
+        <li><span class="day">Fri, Aug 28</span><span class="leader"></span><span class="tag">Late Aug</span></li>
+        <li><span class="day">Sat, Aug 29</span><span class="leader"></span><span class="tag">Late Aug</span></li>
+        <li><span class="day">Sun, Aug 30</span><span class="leader"></span><span class="tag">Late Aug</span></li>
+        <li><span class="day">Fri, Sep 4</span><span class="leader"></span><span class="tag">Early Sep</span></li>
+        <li><span class="day">Sat, Sep 5</span><span class="leader"></span><span class="tag">Early Sep</span></li>
+      </ul>
+      <p class="note">Mark every date that works for you — we'll settle on the one that fits the most people.</p>
+    </section>
+
+    <section class="card details">
+      <h2>Good to know</h2>
+      <dl>
+        <dt>When</dt>
+        <dd>One evening, late Aug &ndash; early Sep (see above)</dd>
+        <dt>Where</dt>
+        <dd>To follow once the date is set</dd>
+        <dt>Menu</dt>
+        <dd>A few mains to choose from — pick yours in the RSVP</dd>
+      </dl>
+    </section>
+
+    <div class="cta">
+      <a class="btn" href="#" id="rsvp-link">
+        RSVP &amp; pick your dates
+      </a>
+      <p class="fine">Takes about a minute. Replies help us lock the date.</p>
+    </div>
+
+    <footer>Hüppelaud Dinner &middot; see you at the table</footer>
+  </div>
+</body>
+</html>
